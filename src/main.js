@@ -51,7 +51,7 @@ class LightningUI {
     this.autoDot.className = 'btn-dot' + (running ? ' pulse' : '');
     this.btnAuto.textContent = '';
     this.btnAuto.appendChild(this.autoDot);
-    this.btnAuto.append(running ? 'Stop Loop' : 'Start Loop');
+    this.btnAuto.append(running ? '루프 정지' : '루프 시작');
   }
 
   triggerFlash(nowSec) {
@@ -1066,7 +1066,7 @@ class LightningApp {
     this.buildGUI();
 
     // Initial UI
-    this.ui.setStatus('Idle — click scene to strike', false);
+    this.ui.setStatus('대기 중 — 화면을 클릭해 번개를 떨어뜨리세요', false);
 
     window.addEventListener('resize', () => this.handleResize());
 
@@ -1107,10 +1107,10 @@ class LightningApp {
       if (ok && !this.isTooCloseToCamera(hit.x, hit.z)) {
         this.effect.spawnAt(hit.x, hit.z, performance.now() / 1000);
         if (!this.autoRunning) {
-          this.ui.setStatus('Strike emitted', true);
+          this.ui.setStatus('번개 발생', true);
           window.setTimeout(() => {
             if (!this.autoRunning)
-              this.ui.setStatus('Idle — click scene to strike', false);
+              this.ui.setStatus('대기 중 — 화면을 클릭해 번개를 떨어뜨리세요', false);
           }, 1200);
         }
       }
@@ -1147,10 +1147,10 @@ class LightningApp {
     this.effect.spawnAt(cx, cz, nowSec);
 
     if (!this.autoRunning) {
-      this.ui.setStatus('Strike emitted', true);
+      this.ui.setStatus('번개 발생', true);
       window.setTimeout(() => {
         if (!this.autoRunning)
-          this.ui.setStatus('Idle — click scene to strike', false);
+          this.ui.setStatus('대기 중 — 화면을 클릭해 번개를 떨어뜨리세요', false);
       }, 1200);
     }
   }
@@ -1161,13 +1161,13 @@ class LightningApp {
       if (this.autoTimer) clearTimeout(this.autoTimer);
       this.autoTimer = null;
       this.ui.setAutoRunning(false);
-      this.ui.setStatus('Idle — click scene to strike', false);
+      this.ui.setStatus('대기 중 — 화면을 클릭해 번개를 떨어뜨리세요', false);
       return;
     }
 
     this.autoRunning = true;
     this.ui.setAutoRunning(true);
-    this.ui.setStatus('Auto storm running…', true);
+    this.ui.setStatus('자동 폭풍 진행 중…', true);
     this.spawnRandom();
 
     const scheduleNext = (delay) => {
@@ -1274,398 +1274,398 @@ class LightningApp {
       toggleAuto: () => this.toggleAuto(),
       clearBolts: () => this.effect.clear(),
     };
-    gui.add(actions, 'emitSingle').name('Emit Single');
-    gui.add(actions, 'toggleAuto').name('Start/Stop Auto');
-    gui.add(actions, 'clearBolts').name('Clear Bolts');
+    gui.add(actions, 'emitSingle').name('단발 발사');
+    gui.add(actions, 'toggleAuto').name('자동 시작/정지');
+    gui.add(actions, 'clearBolts').name('볼트 모두 지우기');
 
-    const fCamera = gui.addFolder('Camera').close();
+    const fCamera = gui.addFolder('카메라').close();
     fCamera
       .add(this.params, 'cameraOrbitSpeed', 0, 0.2, 0.001)
-      .name('Orbit Speed');
-    fCamera.add(this.params, 'cameraRadius', 10, 60, 0.1).name('Radius');
-    fCamera.add(this.params, 'cameraHeight', 2, 30, 0.1).name('Height');
+      .name('궤도 속도');
+    fCamera.add(this.params, 'cameraRadius', 10, 60, 0.1).name('반경');
+    fCamera.add(this.params, 'cameraHeight', 2, 30, 0.1).name('높이');
     fCamera
       .add(this.params, 'shakeOnStrike', 0, 1.5, 0.01)
-      .name('Shake Intensity');
-    fCamera.add(this.params, 'shakeXMult', 0, 0.12, 0.001).name('Shake X Mult');
-    fCamera.add(this.params, 'shakeYMult', 0, 0.1, 0.001).name('Shake Y Mult');
+      .name('흔들림 강도');
+    fCamera.add(this.params, 'shakeXMult', 0, 0.12, 0.001).name('X축 흔들림 배율');
+    fCamera.add(this.params, 'shakeYMult', 0, 0.1, 0.001).name('Y축 흔들림 배율');
     fCamera
       .add(this.params, 'shakeDecay', 0.7, 0.98, 0.001)
-      .name('Shake Decay');
+      .name('흔들림 감쇠');
 
-    const fSpawn = gui.addFolder('Spawning').close();
-    fSpawn.add(this.params, 'spawnRadialMin', 0, 30, 0.1).name('Min Distance');
-    fSpawn.add(this.params, 'spawnRadialMax', 10, 70, 0.1).name('Max Distance');
+    const fSpawn = gui.addFolder('스폰 설정').close();
+    fSpawn.add(this.params, 'spawnRadialMin', 0, 30, 0.1).name('최소 거리');
+    fSpawn.add(this.params, 'spawnRadialMax', 10, 70, 0.1).name('최대 거리');
     fSpawn
       .add(this.params, 'tooCloseRadius', 1, 25, 0.1)
-      .name('Too Close Radius');
+      .name('카메라 회피 반경');
     fSpawn
       .add(this.params, 'spawnHeightMin', 5, 30, 0.1)
-      .name('Bolt Height Min');
+      .name('볼트 최소 높이');
     fSpawn
       .add(this.params, 'spawnHeightMax', 10, 40, 0.1)
-      .name('Bolt Height Max');
+      .name('볼트 최대 높이');
     fSpawn
       .add(this.params, 'roughnessMin', 0.1, 1.0, 0.001)
-      .name('Roughness Min');
+      .name('거칠기 최소');
     fSpawn
       .add(this.params, 'roughnessMax', 0.1, 1.0, 0.001)
-      .name('Roughness Max');
+      .name('거칠기 최대');
     fSpawn
       .add(this.params, 'spawnTopXZJitter', 0.1, 4, 0.01)
-      .name('Top Jitter');
+      .name('상단 흔들림');
 
-    fSpawn.add(this.params, 'branchCountMin', 0, 5, 1).name('Branches Min');
-    fSpawn.add(this.params, 'branchCountMax', 0, 6, 1).name('Branches Max');
-    fSpawn.add(this.params, 'branchFFMin', 0.0, 0.9, 0.001).name('FF Min');
-    fSpawn.add(this.params, 'branchFFMax', 0.0, 0.9, 0.001).name('FF Max');
+    fSpawn.add(this.params, 'branchCountMin', 0, 5, 1).name('가지 최소 개수');
+    fSpawn.add(this.params, 'branchCountMax', 0, 6, 1).name('가지 최대 개수');
+    fSpawn.add(this.params, 'branchFFMin', 0.0, 0.9, 0.001).name('분기 비율 최소');
+    fSpawn.add(this.params, 'branchFFMax', 0.0, 0.9, 0.001).name('분기 비율 최대');
     fSpawn
       .add(this.params, 'branchLengthFactorMin', 0.05, 1.5, 0.001)
-      .name('Drop Len Min');
+      .name('가지 길이 최소');
     fSpawn
       .add(this.params, 'branchLengthFactorMax', 0.05, 1.8, 0.001)
-      .name('Drop Len Max');
+      .name('가지 길이 최대');
     fSpawn
       .add(this.params, 'branchDropFactorMin', 0.1, 1.8, 0.001)
-      .name('Drop Min');
+      .name('낙하 최소');
     fSpawn
       .add(this.params, 'branchDropFactorMax', 0.1, 2.0, 0.001)
-      .name('Drop Max');
+      .name('낙하 최대');
     fSpawn
       .add(this.params, 'branchEndYJitter', 0, 10, 0.1)
-      .name('End Y Jitter');
+      .name('끝점 Y 흔들림');
     fSpawn
       .add(this.params, 'branchMinYClampOffset', 0.0, 3.0, 0.01)
-      .name('Min Y Clamp');
+      .name('최소 Y 클램프');
     fSpawn
       .add(this.params, 'branchXZScaleX', 0.0, 2.0, 0.01)
-      .name('Branch X Scale');
+      .name('가지 X 스케일');
     fSpawn
       .add(this.params, 'branchXZScaleZ', 0.0, 2.0, 0.01)
-      .name('Branch Z Scale');
+      .name('가지 Z 스케일');
 
-    const fBolt = gui.addFolder('Bolt').close();
-    fBolt.add(this.params, 'strikeDur', 0.03, 0.3, 0.001).name('Strike Dur');
-    fBolt.add(this.params, 'fadeDur', 0.1, 2.5, 0.01).name('Fade Dur');
-    fBolt.add(this.params, 'tailExtra', 0, 0.6, 0.01).name('Tail Extra');
-    fBolt.add(this.params, 'impactExtra', 0, 2.0, 0.01).name('Impact Extra');
-    fBolt.add(this.params, 'boltSpread', 0, 0.05, 0.0005).name('Bolt Spread');
+    const fBolt = gui.addFolder('볼트').close();
+    fBolt.add(this.params, 'strikeDur', 0.03, 0.3, 0.001).name('낙뢰 지속 시간');
+    fBolt.add(this.params, 'fadeDur', 0.1, 2.5, 0.01).name('페이드 시간');
+    fBolt.add(this.params, 'tailExtra', 0, 0.6, 0.01).name('꼬리 추가');
+    fBolt.add(this.params, 'impactExtra', 0, 2.0, 0.01).name('임팩트 확장');
+    fBolt.add(this.params, 'boltSpread', 0, 0.05, 0.0005).name('볼트 확산');
 
-    const fLayers = fBolt.addFolder('Layers').close();
+    const fLayers = fBolt.addFolder('레이어').close();
     this.params.layers.forEach((layer, idx) => {
-      const f = fLayers.addFolder(`Layer ${idx + 1}`);
+      const f = fLayers.addFolder(`레이어 ${idx + 1}`);
       f.addColor(layer, 'color')
-        .name('Color')
+        .name('색상')
         .onChange(() => this.syncEffectParams());
-      f.add(layer, 'thick', 0.001, 1.0, 0.001).name('Thickness');
-      f.add(layer, 'alpha', 0.0, 2.0, 0.001).name('Alpha');
+      f.add(layer, 'thick', 0.001, 1.0, 0.001).name('두께');
+      f.add(layer, 'alpha', 0.0, 2.0, 0.001).name('알파');
     });
     fBolt
       .add(this.params, 'mainStrandThickMult', 0.0, 2.0, 0.01)
-      .name('Main Thick Mult');
+      .name('메인 두께 배율');
     fBolt
       .add(this.params, 'mainStrandAlphaMult', 0.0, 2.0, 0.01)
-      .name('Main Alpha Mult');
+      .name('메인 알파 배율');
     fBolt
       .add(this.params, 'altFractalDepth', 1, 8, 1)
-      .name('Alt Fractal Depth');
+      .name('보조 프랙탈 깊이');
     fBolt
       .add(this.params, 'altRoughnessMult', 0.3, 1.5, 0.001)
-      .name('Alt Roughness Mult');
+      .name('보조 거칠기 배율');
     fBolt
       .add(this.params, 'mainFractalDepth', 1, 9, 1)
-      .name('Main Fractal Depth');
+      .name('메인 프랙탈 깊이');
     fBolt
       .add(this.params, 'altStrandThickMult', 0.0, 2.0, 0.01)
-      .name('Alt Thick Mult');
+      .name('보조 두께 배율');
     fBolt
       .add(this.params, 'altStrandAlphaMult', 0.0, 2.0, 0.01)
-      .name('Alt Alpha Mult');
+      .name('보조 알파 배율');
 
-    const fCracks = gui.addFolder('Cracks').close();
-    fCracks.add(this.params, 'crackReveal', 0.05, 0.5, 0.001).name('Reveal');
-    fCracks.add(this.params, 'crackFade', 0.1, 6.0, 0.01).name('Fade');
-    fCracks.addColor(this.params, 'crackCoreColor').name('Core Color');
-    fCracks.addColor(this.params, 'crackMidColor').name('Mid Color');
-    fCracks.addColor(this.params, 'crackEdgeColor').name('Edge Color');
-    fCracks.add(this.params, 'crackCountMin', 0, 20, 1).name('Count Min');
-    fCracks.add(this.params, 'crackCountMax', 0, 30, 1).name('Count Max');
-    fCracks.add(this.params, 'crackBranchDepth', 0, 4, 1).name('Branch Depth');
+    const fCracks = gui.addFolder('지면 균열').close();
+    fCracks.add(this.params, 'crackReveal', 0.05, 0.5, 0.001).name('노출 시간');
+    fCracks.add(this.params, 'crackFade', 0.1, 6.0, 0.01).name('페이드');
+    fCracks.addColor(this.params, 'crackCoreColor').name('중심 색');
+    fCracks.addColor(this.params, 'crackMidColor').name('중간 색');
+    fCracks.addColor(this.params, 'crackEdgeColor').name('가장자리 색');
+    fCracks.add(this.params, 'crackCountMin', 0, 20, 1).name('최소 개수');
+    fCracks.add(this.params, 'crackCountMax', 0, 30, 1).name('최대 개수');
+    fCracks.add(this.params, 'crackBranchDepth', 0, 4, 1).name('분기 깊이');
     fCracks
-      .add(this.params, 'crackBranchChance', 0, 1, 0.01)
-      .name('Branch Chance');
+      .add(this.params, 'crackBranchChance', 0.0, 1.0, 0.01)
+      .name('분기 확률');
     fCracks
-      .add(this.params, 'crackRoughness', 0.05, 2.0, 0.001)
-      .name('Roughness');
+      .add(this.params, 'crackRoughness', 0.0, 1.0, 0.01)
+      .name('거칠기');
     fCracks
-      .add(this.params, 'crackOriginYOffset', 0.0, 0.2, 0.001)
-      .name('Origin Y Offset');
+      .add(this.params, 'crackOriginYOffset', -2.0, 2.0, 0.01)
+      .name('원점 Y 오프셋');
     fCracks
-      .add(this.params, 'crackAngleJitter', 0.0, 2.0, 0.01)
-      .name('Angle Jitter');
+      .add(this.params, 'crackAngleJitter', 0.0, 1.0, 0.01)
+      .name('각도 흔들림');
+    fCracks.add(this.params, 'crackLengthMin', 0.0, 12.0, 0.05).name('최소 길이');
+    fCracks.add(this.params, 'crackLengthMax', 0.0, 18.0, 0.05).name('최대 길이');
     fCracks
-      .add(this.params, 'crackLengthMin', 0.0, 2.0, 0.01)
-      .name('Length Min');
+      .add(this.params, 'crackBranchAngleMin', 0.0, 1.57, 0.01)
+      .name('분기 각도 최소');
     fCracks
-      .add(this.params, 'crackLengthMax', 0.0, 8.0, 0.01)
-      .name('Length Max');
+      .add(this.params, 'crackBranchAngleMax', 0.0, 1.57, 0.01)
+      .name('분기 각도 최대');
     fCracks
-      .add(this.params, 'crackBranchAngleOffsetMin', 0.0, 2.0, 0.01)
-      .name('Branch Angle Min');
+      .add(this.params, 'crackBranchLenScaleMin', 0.0, 1.0, 0.01)
+      .name('분기 길이 배율 최소');
     fCracks
-      .add(this.params, 'crackBranchAngleOffsetMax', 0.0, 2.5, 0.01)
-      .name('Branch Angle Max');
+      .add(this.params, 'crackBranchLenScaleMax', 0.0, 1.2, 0.01)
+      .name('분기 길이 배율 최대');
     fCracks
-      .add(this.params, 'crackBranchLengthScaleMin', 0.0, 1.0, 0.01)
-      .name('Branch Len Scale Min');
+      .add(this.params, 'crackBranchStepsMin', 1, 20, 1)
+      .name('단계 최소');
     fCracks
-      .add(this.params, 'crackBranchLengthScaleMax', 0.0, 1.5, 0.01)
-      .name('Branch Len Scale Max');
-    fCracks.add(this.params, 'crackBranchStepsMin', 1, 20, 1).name('Steps Min');
-    fCracks.add(this.params, 'crackBranchStepsMax', 1, 30, 1).name('Steps Max');
-    fCracks.add(this.params, 'crackThinHW', 0.005, 0.08, 0.001).name('Thin HW');
+      .add(this.params, 'crackBranchStepsMax', 1, 30, 1)
+      .name('단계 최대');
+    fCracks.add(this.params, 'crackThinHW', 0.005, 0.08, 0.001).name('얇은 선 너비');
     fCracks
-      .add(this.params, 'crackThinAlpha', 0.0, 1.5, 0.01)
-      .name('Thin Alpha');
-    fCracks.add(this.params, 'crackThickHW', 0.01, 0.2, 0.001).name('Thick HW');
+      .add(this.params, 'crackThinAlpha', 0.0, 2.0, 0.01)
+      .name('얇은 선 알파');
+    fCracks.add(this.params, 'crackThickHW', 0.01, 0.2, 0.001).name('굵은 선 너비');
     fCracks
-      .add(this.params, 'crackThickAlpha', 0.0, 2.5, 0.01)
-      .name('Thick Alpha');
+      .add(this.params, 'crackThickAlpha', 0.0, 2.0, 0.01)
+      .name('굵은 선 알파');
     fCracks
-      .add(this.params, 'crackThickFadeMult', 0.1, 2.0, 0.01)
-      .name('Thick Fade Mult');
+      .add(this.params, 'crackThickFadeMult', 0.0, 3.0, 0.01)
+      .name('굵은 선 페이드 배율');
 
-    const fSparks = gui.addFolder('Sparks').close();
-    fSparks.add(this.params, 'sparkCountMin', 0, 60, 1).name('Count Min');
-    fSparks.add(this.params, 'sparkCountMax', 0, 80, 1).name('Count Max');
-    fSparks.add(this.params, 'sparkSize', 0.1, 8, 0.1).name('Point Size');
-    fSparks.add(this.params, 'sparkGravity', 1, 30, 0.1).name('Gravity');
-    fSparks.add(this.params, 'sparkDepthScale', 10, 400, 1).name('Depth Scale');
+    const fSparks = gui.addFolder('스파크').close();
+    fSparks.add(this.params, 'sparkCountMin', 0, 60, 1).name('최소 개수');
+    fSparks.add(this.params, 'sparkCountMax', 0, 80, 1).name('최대 개수');
+    fSparks.add(this.params, 'sparkSize', 0.1, 8, 0.1).name('포인트 크기');
+    fSparks.add(this.params, 'sparkGravity', 1, 30, 0.1).name('중력');
+    fSparks.add(this.params, 'sparkDepthScale', 10, 400, 1).name('깊이 스케일');
     fSparks
       .add(this.params, 'sparkPosJitter', 0.0, 1.0, 0.01)
-      .name('Pos Jitter');
+      .name('위치 흔들림');
     fSparks
       .add(this.params, 'sparkPosYOffset', 0.0, 0.5, 0.01)
-      .name('Pos Y Offset');
-    fSparks.add(this.params, 'sparkVelocitySpdMin', 0, 10, 0.1).name('Spd Min');
-    fSparks.add(this.params, 'sparkVelocitySpdMax', 0, 12, 0.1).name('Spd Max');
-    fSparks.add(this.params, 'sparkVelocityUpMin', 0, 10, 0.1).name('Up Min');
-    fSparks.add(this.params, 'sparkVelocityUpMax', 0, 12, 0.1).name('Up Max');
-    fSparks.add(this.params, 'sparkLifeMin', 0.0, 2.0, 0.01).name('Life Min');
-    fSparks.add(this.params, 'sparkLifeMax', 0.0, 3.0, 0.01).name('Life Max');
+      .name('위치 Y 오프셋');
+    fSparks.add(this.params, 'sparkVelocitySpdMin', 0, 10, 0.1).name('속도 최소');
+    fSparks.add(this.params, 'sparkVelocitySpdMax', 0, 12, 0.1).name('속도 최대');
+    fSparks.add(this.params, 'sparkVelocityUpMin', 0, 10, 0.1).name('상승 최소');
+    fSparks.add(this.params, 'sparkVelocityUpMax', 0, 12, 0.1).name('상승 최대');
+    fSparks.add(this.params, 'sparkLifeMin', 0.0, 2.0, 0.01).name('수명 최소');
+    fSparks.add(this.params, 'sparkLifeMax', 0.0, 3.0, 0.01).name('수명 최대');
 
-    const fShock = gui.addFolder('Shockwave').close();
-    fShock.add(this.params, 'shockwaveDur', 0.1, 2.0, 0.01).name('Dur');
+    const fShock = gui.addFolder('충격파').close();
+    fShock.add(this.params, 'shockwaveDur', 0.1, 2.0, 0.01).name('지속 시간');
     fShock
       .add(this.params, 'shockwaveAlphaMult', 0.0, 2.0, 0.01)
-      .name('Alpha Mult');
+      .name('알파 배율');
     fShock
       .addColor(this.params, 'shockwaveColorA')
-      .name('Color A')
+      .name('색 A')
       .onChange(() => this.syncEffectParams());
     fShock
       .addColor(this.params, 'shockwaveColorB')
-      .name('Color B')
+      .name('색 B')
       .onChange(() => this.syncEffectParams());
 
-    const fDebris = gui.addFolder('Debris').close();
-    fDebris.add(this.params, 'debrisCountMin', 0, 20, 1).name('Count Min');
-    fDebris.add(this.params, 'debrisCountMax', 0, 30, 1).name('Count Max');
+    const fDebris = gui.addFolder('파편').close();
+    fDebris.add(this.params, 'debrisCountMin', 0, 20, 1).name('최소 개수');
+    fDebris.add(this.params, 'debrisCountMax', 0, 30, 1).name('최대 개수');
     fDebris
       .add(this.params, 'debrisBaseYOffset', 0.0, 0.5, 0.01)
-      .name('Base Y Offset');
+      .name('기준 Y 오프셋');
     fDebris
       .add(this.params, 'debrisLifetimeMin', 0.0, 2.0, 0.01)
-      .name('Life Min');
+      .name('수명 최소');
     fDebris
       .add(this.params, 'debrisLifetimeMax', 0.0, 3.0, 0.01)
-      .name('Life Max');
-    fDebris.add(this.params, 'debrisGravity', 0.0, 60, 0.5).name('Gravity');
+      .name('수명 최대');
+    fDebris.add(this.params, 'debrisGravity', 0.0, 60, 0.5).name('중력');
     fDebris
       .add(this.params, 'debrisFadePower', 0.1, 5.0, 0.1)
-      .name('Fade Power');
+      .name('페이드 강도');
     fDebris
       .add(this.params, 'debrisFadeMult', 0.0, 1.5, 0.01)
-      .name('Fade Mult');
+      .name('페이드 배율');
     fDebris
       .add(this.params, 'debrisVelocitySpdMin', 0.0, 10, 0.1)
-      .name('Spd Min');
+      .name('속도 최소');
     fDebris
       .add(this.params, 'debrisVelocitySpdMax', 0.0, 10, 0.1)
-      .name('Spd Max');
+      .name('속도 최대');
     fDebris
       .add(this.params, 'debrisVelocityUpMin', 0.0, 10, 0.1)
-      .name('Up Min');
+      .name('상승 최소');
     fDebris
       .add(this.params, 'debrisVelocityUpMax', 0.0, 10, 0.1)
-      .name('Up Max');
+      .name('상승 최대');
     fDebris
-      .add(this.params, 'debrisRotationScale', 0.0, 25, 0.1)
-      .name('Rot Scale');
+      .add(this.params, 'debrisRotScale', 0.0, 4.0, 0.01)
+      .name('회전 스케일');
     fDebris
       .add(this.params, 'debrisBlueChance', 0.0, 1.0, 0.01)
-      .name('Blue Chance');
+      .name('푸른색 확률');
     fDebris
       .add(this.params, 'debrisBlueHueMin', 0.3, 0.95, 0.001)
-      .name('Blue Hue Min');
+      .name('푸른색 색조 최소');
     fDebris
       .add(this.params, 'debrisBlueHueMax', 0.3, 1.1, 0.001)
-      .name('Blue Hue Max');
-    fDebris.add(this.params, 'debrisBlueSat', 0.0, 1.0, 0.01).name('Blue Sat');
+      .name('푸른색 색조 최대');
+    fDebris.add(this.params, 'debrisBlueSat', 0.0, 1.0, 0.01).name('푸른색 채도');
     fDebris
       .add(this.params, 'debrisBlueLightMin', 0.0, 1.0, 0.01)
-      .name('Blue Light Min');
+      .name('푸른색 명도 최소');
     fDebris
       .add(this.params, 'debrisBlueLightMax', 0.0, 1.2, 0.01)
-      .name('Blue Light Max');
+      .name('푸른색 명도 최대');
     fDebris
       .add(this.params, 'debrisWMin', 0.02, 0.4, 0.01)
-      .name('Debris W Min');
+      .name('파편 너비 최소');
     fDebris
       .add(this.params, 'debrisWMax', 0.02, 0.6, 0.01)
-      .name('Debris W Max');
+      .name('파편 너비 최대');
     fDebris
       .add(this.params, 'debrisHMin', 0.01, 0.3, 0.01)
-      .name('Debris H Min');
+      .name('파편 높이 최소');
     fDebris
       .add(this.params, 'debrisHMax', 0.01, 0.4, 0.01)
-      .name('Debris H Max');
+      .name('파편 높이 최대');
 
     fDebris
       .add(this.params, 'debrisWarmRMin', 0.0, 1.0, 0.01)
-      .name('Warm R Min');
+      .name('따뜻한 색 R 최소');
     fDebris
       .add(this.params, 'debrisWarmRMax', 0.0, 1.0, 0.01)
-      .name('Warm R Max');
+      .name('따뜻한 색 R 최대');
     fDebris
       .add(this.params, 'debrisWarmGMin', 0.0, 1.0, 0.01)
-      .name('Warm G Min');
+      .name('따뜻한 색 G 최소');
     fDebris
       .add(this.params, 'debrisWarmGMax', 0.0, 1.0, 0.01)
-      .name('Warm G Max');
+      .name('따뜻한 색 G 최대');
     fDebris
       .add(this.params, 'debrisWarmBMin', 0.0, 1.0, 0.01)
-      .name('Warm B Min');
+      .name('따뜻한 색 B 최소');
     fDebris
       .add(this.params, 'debrisWarmBMax', 0.0, 1.0, 0.01)
-      .name('Warm B Max');
+      .name('따뜻한 색 B 최대');
 
-    const fFlash = gui.addFolder('Flash Overlay').close();
-    fFlash.addColor(this.params, 'overlayTint').name('Tint');
+    const fFlash = gui.addFolder('플래시 오버레이').close();
+    fFlash.addColor(this.params, 'overlayTint').name('틴트');
     fFlash
       .add(this.params, 'overlayMaxAlpha', 0.0, 0.8, 0.01)
-      .name('Max Alpha');
-    fFlash.add(this.params, 'overlayDecay', 1.0, 60, 0.5).name('Decay');
+      .name('최대 알파');
+    fFlash.add(this.params, 'overlayDecay', 1.0, 60, 0.5).name('감쇠');
 
-    const fGround = gui.addFolder('Ground Flash').close();
-    fGround.add(this.params, 'groundFlashDur', 0.05, 1.2, 0.01).name('Dur');
+    const fGround = gui.addFolder('지면 플래시').close();
+    fGround.add(this.params, 'groundFlashDur', 0.05, 1.2, 0.01).name('지속 시간');
     fGround
       .add(this.params, 'groundFlashIntensity', 0.01, 1.0, 0.01)
-      .name('Intensity');
+      .name('강도');
     fGround
       .add(this.params, 'groundFlashRadialPow', 0.2, 6.0, 0.1)
-      .name('Radial Pow');
+      .name('방사형 강도');
     fGround
       .add(this.params, 'groundFlashFadePow', 0.2, 6.0, 0.1)
-      .name('Fade Pow');
-    fGround.add(this.params, 'groundFlashSize', 1, 12, 0.1).name('Size');
-    fGround.addColor(this.params, 'groundFlashColor').name('Color');
+      .name('페이드 강도');
+    fGround.add(this.params, 'groundFlashSize', 1, 12, 0.1).name('크기');
+    fGround.addColor(this.params, 'groundFlashColor').name('색상');
 
-    const fAuto = gui.addFolder('Storm').close();
+    const fAuto = gui.addFolder('폭풍').close();
     fAuto
       .add(this.params, 'autoInitialDelayMin', 0, 12000, 50)
-      .name('Initial Min');
+      .name('시작 대기 최소');
     fAuto
       .add(this.params, 'autoInitialDelayMax', 0, 15000, 50)
-      .name('Initial Max');
-    fAuto.add(this.params, 'autoNextDelayMin', 0, 12000, 50).name('Next Min');
-    fAuto.add(this.params, 'autoNextDelayMax', 0, 15000, 50).name('Next Max');
+      .name('시작 대기 최대');
+    fAuto.add(this.params, 'autoNextDelayMin', 0, 12000, 50).name('다음 대기 최소');
+    fAuto.add(this.params, 'autoNextDelayMax', 0, 15000, 50).name('다음 대기 최대');
 
-    const fWorld = gui.addFolder('World').close();
+    const fWorld = gui.addFolder('월드').close();
     fWorld
       .add(this.params, 'groundSize', 100, 700, 1)
-      .name('Ground Size')
+      .name('지면 크기')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'gridSize', 50, 600, 1)
-      .name('Grid Size')
+      .name('격자 크기')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'gridDivisions', 10, 120, 1)
-      .name('Grid Divisions')
+      .name('격자 분할 수')
       .onChange(() => this.syncWorld());
     fWorld
       .addColor({ color: this.params.gridColor }, 'color')
-      .name('Grid Color')
+      .name('격자 색')
       .onChange((v) => {
         this.params.gridColor = v;
         this.syncWorld();
       });
     fWorld
       .addColor({ color: this.params.gridColorAlt }, 'color')
-      .name('Grid Alt Color')
+      .name('격자 보조 색')
       .onChange((v) => {
         this.params.gridColorAlt = v;
         this.syncWorld();
       });
     fWorld
       .addColor(this.params, 'groundColor')
-      .name('Ground Color')
+      .name('지면 색')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'groundRoughness', 0.0, 2.0, 0.01)
-      .name('Ground Roughness')
+      .name('지면 거칠기')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'groundMetalness', 0.0, 1.0, 0.01)
-      .name('Ground Metalness')
+      .name('지면 금속성')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ringCount', 0, 8, 1)
-      .name('Ring Count')
+      .name('링 개수')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ringBase', 1, 60, 1)
-      .name('Ring Base')
+      .name('링 시작 거리')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ringStep', 1, 30, 0.5)
-      .name('Ring Step')
+      .name('링 간격')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ringThickness', 0.01, 0.3, 0.005)
-      .name('Ring Thickness')
+      .name('링 두께')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ringOpacity', 0.0, 1.0, 0.01)
-      .name('Ring Opacity')
+      .name('링 투명도')
       .onChange(() => this.syncWorld());
     fWorld
       .addColor(this.params, 'ringColor')
-      .name('Ring Color')
+      .name('링 색')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'ambientIntensity', 0.0, 2.0, 0.01)
-      .name('Ambient Intensity');
+      .name('환경광 강도');
     fWorld
       .add(this.params, 'dirIntensity', 0.0, 2.0, 0.01)
-      .name('Directional Intensity');
+      .name('방향광 강도');
     fWorld
       .add(this.params, 'hemiIntensity', 0.0, 2.0, 0.01)
-      .name('Hemisphere Intensity');
-    fWorld.addColor(this.params, 'hemiSkyColor').name('Hemi Sky Color');
-    fWorld.addColor(this.params, 'hemiGroundColor').name('Hemi Ground Color');
+      .name('반구광 강도');
+    fWorld.addColor(this.params, 'hemiSkyColor').name('반구광 하늘 색');
+    fWorld.addColor(this.params, 'hemiGroundColor').name('반구광 지면 색');
     fWorld
       .addColor(this.params, 'backgroundColor')
-      .name('Background Color')
+      .name('배경 색')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'fogNear', 1, 120, 1)
-      .name('Fog Near')
+      .name('안개 시작 거리')
       .onChange(() => this.syncWorld());
     fWorld
       .add(this.params, 'fogFar', 10, 400, 1)
-      .name('Fog Far')
+      .name('안개 끝 거리')
       .onChange(() => this.syncWorld());
   }
 

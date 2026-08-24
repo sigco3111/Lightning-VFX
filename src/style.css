@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap');
+/* 한글 깨짐 방지를 위한 폴백 폰트 스택 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
 * {
   margin: 0;
@@ -14,7 +16,8 @@ body {
 
 body {
   background: #000;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-family: 'JetBrains Mono', 'Noto Sans KR', 'Consolas',
+    'Apple SD Gothic Neo', 'Malgun Gothic', monospace;
   color: var(--unity-text, #c8c8c8);
   -webkit-font-smoothing: antialiased;
 }

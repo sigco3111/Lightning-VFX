@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lightning VFX Three.js</title>
+    <meta
+      name="description"
+      content="Three.js 기반 절차적 번개 VFX 데모 — 절차적 볼트 생성, 지면 균열, 스파크, 카메라 흔들림"
+    />
+    <title>번개 VFX — Three.js 데모</title>
   </head>
 
   <body>
@@ -13,42 +17,42 @@
 
     <div id="flash-overlay"></div>
 
-    <!-- Stats top-left -->
+    <!-- 성능 통계 (좌상단) -->
     <div id="stats">
       <div class="stat-row">
         <span class="stat-label">FPS</span>
         <span class="stat-value" id="fps">--</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label">Active</span>
+        <span class="stat-label">활성 볼트</span>
         <span class="stat-value" id="bolt-count">0</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label">Strikes</span>
+        <span class="stat-label">낙뢰 횟수</span>
         <span class="stat-value" id="strike-count">0</span>
       </div>
     </div>
 
-    <!-- VFX control panel bottom-right -->
+    <!-- VFX 컨트롤 패널 (우하단) -->
     <div id="vfx-panel">
       <div class="panel-header">
         <span class="panel-header-arrow">▶</span>
-        <span class="panel-header-title">Lightning System</span>
+        <span class="panel-header-title">번개 시스템</span>
         <span class="panel-header-badge">VFX</span>
       </div>
       <div class="panel-body">
         <div class="field-row">
-          <span class="field-label">Emit Mode</span>
+          <span class="field-label">발사 모드</span>
           <button class="vfx-btn" id="btn-single" type="button">
-            <span class="btn-dot" aria-hidden="true"></span>Single Burst
+            <span class="btn-dot" aria-hidden="true"></span>단발 발사
           </button>
         </div>
 
         <div class="field-row">
-          <span class="field-label">Auto Storm</span>
+          <span class="field-label">자동 폭풍</span>
           <button class="vfx-btn accent" id="btn-auto" type="button">
-            <span class="btn-dot" id="auto-dot" aria-hidden="true"></span>Start
-            Loop
+            <span class="btn-dot" id="auto-dot" aria-hidden="true"></span>루프
+            시작
           </button>
         </div>
 
@@ -57,13 +61,13 @@
         <div class="status-row">
           <div class="status-indicator" id="status-dot"></div>
           <span class="status-text" id="status-text"
-            >Idle — click scene to strike</span
+            >대기 중 — 화면을 클릭해 번개를 떨어뜨리세요</span
           >
         </div>
       </div>
     </div>
 
-    <div id="click-text-overlay">Click to strike lightning</div>
+    <div id="click-text-overlay">클릭하여 번개 발사</div>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
