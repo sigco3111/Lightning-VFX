@@ -1406,16 +1406,16 @@ class LightningApp {
     fCracks.add(this.params, 'crackLengthMin', 0.0, 12.0, 0.05).name('최소 길이');
     fCracks.add(this.params, 'crackLengthMax', 0.0, 18.0, 0.05).name('최대 길이');
     fCracks
-      .add(this.params, 'crackBranchAngleMin', 0.0, 1.57, 0.01)
+      .add(this.params, 'crackBranchAngleOffsetMin', 0.0, 1.57, 0.01)
       .name('분기 각도 최소');
     fCracks
-      .add(this.params, 'crackBranchAngleMax', 0.0, 1.57, 0.01)
+      .add(this.params, 'crackBranchAngleOffsetMax', 0.0, 1.57, 0.01)
       .name('분기 각도 최대');
     fCracks
-      .add(this.params, 'crackBranchLenScaleMin', 0.0, 1.0, 0.01)
+      .add(this.params, 'crackBranchLengthScaleMin', 0.0, 1.0, 0.01)
       .name('분기 길이 배율 최소');
     fCracks
-      .add(this.params, 'crackBranchLenScaleMax', 0.0, 1.2, 0.01)
+      .add(this.params, 'crackBranchLengthScaleMax', 0.0, 1.2, 0.01)
       .name('분기 길이 배율 최대');
     fCracks
       .add(this.params, 'crackBranchStepsMin', 1, 20, 1)
@@ -1500,7 +1500,7 @@ class LightningApp {
       .add(this.params, 'debrisVelocityUpMax', 0.0, 10, 0.1)
       .name('상승 최대');
     fDebris
-      .add(this.params, 'debrisRotScale', 0.0, 4.0, 0.01)
+      .add(this.params, 'debrisRotationScale', 0.0, 4.0, 0.01)
       .name('회전 스케일');
     fDebris
       .add(this.params, 'debrisBlueChance', 0.0, 1.0, 0.01)
